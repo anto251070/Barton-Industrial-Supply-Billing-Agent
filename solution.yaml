@@ -1,0 +1,12 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: barton-billing-agent-d4a06
+  version: "1.0.0"
+  description: Read-only conversational agent for Barton Industrial Supply billing specialists. Retrieves customer billing and contract information, compares payment behavior against contractual terms, and produces Customer Billing Review Summaries.
+
+assets:
+  - ref: ./assets/billing-specialist-agent/asset.yaml
+  - ref: ./assets/sap-s4-ce-billingdocument-0001-mcp-server/asset.yaml
+  - ref: ./assets/sap-s4-contractaccount-0001-mcp-server/asset.yaml

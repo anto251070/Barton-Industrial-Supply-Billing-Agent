@@ -1,0 +1,21 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: mcp-server
+
+metadata:
+  name: sap-s4-contractaccount-0001-mcp-server
+  description: Exposes SAP S/4HANA Contract Account OData API as read-only MCP tools for retrieving customer contract accounts, payment conditions, and account balance.
+  version: "1.0.0"
+  translation: mcp-translation/translation.json
+  apiSpec: mcp-translation/api-spec.edmx
+
+requires:
+  - name: CONTRACTACCOUNT_0001
+    kind: api
+    ordId: sap.s4:apiResource:CONTRACTACCOUNT_0001:v1
+
+provides:
+  apis:
+    - name: sap-s4-contractaccount-0001-mcp-server
+      kind: mcp-server
+      ordId: customer.build:apiResource:barton-billing-agent-d4a06.sap-s4-contractaccount-0001-mcp-server:v1

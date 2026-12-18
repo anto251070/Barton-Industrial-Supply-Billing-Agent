@@ -1,0 +1,4 @@
+.build
+assets/billing-specialist-agent/.coverage
+assets/billing-specialist-agent/coverage.json
+assets/billing-specialist-agent/test_report.json

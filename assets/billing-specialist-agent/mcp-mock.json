@@ -1,0 +1,932 @@
+{
+  "servers": {
+    "sap-s4-ce-billingdocument-0001": {
+      "mcp_server_name": "sap.s4/CE_BILLINGDOCUMENT_0001",
+      "description": "SAP S/4HANA Billing Document API — read-only MCP tools for retrieving customer billing documents, items, and partner information.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Retrieve OData metadata/schema for the Billing Document service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "$version": "4.0",
+            "$EntityContainer": "com.sap.gateway.default.api_billingdocument_srv.v0001.Container"
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute a batch request for the Billing Document service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "array",
+                "description": "Batch requests"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_billingdocument_for_sap_self": {
+          "description": "Retrieve a list of billing documents for a customer.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "orderby": {
+                "type": "string",
+                "description": "Sort order"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum number of results (max 100)"
+              },
+              "skip": {
+                "type": "integer",
+                "description": "Number of records to skip"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Related entities to include"
+              },
+              "count": {
+                "type": "boolean",
+                "description": "Include count"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "0090000001",
+                "BillingDocumentType": "F2",
+                "SDDocumentCategory": "M",
+                "BillingDocumentDate": "/Date(1733356800000)/",
+                "BillingDocumentIsCancelled": false,
+                "CustomerPriceGroup": "01",
+                "SoldToParty": "0000010000",
+                "PayerParty": "0000010000",
+                "CompanyCode": "1000",
+                "TransactionCurrency": "USD",
+                "TotalNetAmount": "12500.00",
+                "TotalTaxAmount": "1250.00",
+                "TotalGrossAmount": "13750.00",
+                "PaymentTerms": "NT30",
+                "NetPaymentDays": "30",
+                "DueDate": "/Date(1736035200000)/",
+                "AccountingDocument": "0100000001",
+                "AccountingDocumentType": "RV",
+                "FiscalYear": "2026",
+                "PostingDate": "/Date(1733356800000)/",
+                "BillingDocumentListType": "",
+                "BillingDocumentIsExported": false
+              },
+              {
+                "BillingDocument": "0090000002",
+                "BillingDocumentType": "F2",
+                "SDDocumentCategory": "M",
+                "BillingDocumentDate": "/Date(1731110400000)/",
+                "BillingDocumentIsCancelled": false,
+                "CustomerPriceGroup": "01",
+                "SoldToParty": "0000010000",
+                "PayerParty": "0000010000",
+                "CompanyCode": "1000",
+                "TransactionCurrency": "USD",
+                "TotalNetAmount": "8750.00",
+                "TotalTaxAmount": "875.00",
+                "TotalGrossAmount": "9625.00",
+                "PaymentTerms": "NT30",
+                "NetPaymentDays": "30",
+                "DueDate": "/Date(1733788800000)/",
+                "AccountingDocument": "0100000002",
+                "AccountingDocumentType": "RV",
+                "FiscalYear": "2026",
+                "PostingDate": "/Date(1731110400000)/",
+                "BillingDocumentListType": "",
+                "BillingDocumentIsExported": false
+              }
+            ]
+          }
+        },
+        "get_billingdocument_for_sap_self": {
+          "description": "Retrieve a single billing document by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string",
+                "description": "Billing document number"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Related entities to include"
+              }
+            },
+            "required": [
+              "BillingDocument"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentType": "F2",
+            "SDDocumentCategory": "M",
+            "BillingDocumentDate": "/Date(1733356800000)/",
+            "BillingDocumentIsCancelled": false,
+            "SoldToParty": "0000010000",
+            "PayerParty": "0000010000",
+            "CompanyCode": "1000",
+            "TransactionCurrency": "USD",
+            "TotalNetAmount": "12500.00",
+            "TotalTaxAmount": "1250.00",
+            "TotalGrossAmount": "13750.00",
+            "PaymentTerms": "NT30",
+            "NetPaymentDays": "30",
+            "DueDate": "/Date(1736035200000)/",
+            "AccountingDocument": "0100000001",
+            "FiscalYear": "2026",
+            "PostingDate": "/Date(1733356800000)/"
+          }
+        },
+        "count_billingdocument_for_sap_self": {
+          "description": "Get count of billing documents.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData filter expression"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve billing document line items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum number of results (max 100)"
+              },
+              "skip": {
+                "type": "integer",
+                "description": "Records to skip"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "0090000001",
+                "BillingDocumentItem": "000010",
+                "BillingDocumentItemType": "TAN",
+                "Material": "MAT-10001",
+                "BillingQuantity": "10.000",
+                "BillingQuantityUnit": "EA",
+                "NetAmount": "5000.00",
+                "GrossAmount": "5500.00",
+                "TaxAmount": "500.00",
+                "TransactionCurrency": "USD",
+                "Plant": "1000",
+                "SoldToParty": "0000010000"
+              },
+              {
+                "BillingDocument": "0090000001",
+                "BillingDocumentItem": "000020",
+                "BillingDocumentItemType": "TAN",
+                "Material": "MAT-10002",
+                "BillingQuantity": "5.000",
+                "BillingQuantityUnit": "EA",
+                "NetAmount": "7500.00",
+                "GrossAmount": "8250.00",
+                "TaxAmount": "750.00",
+                "TransactionCurrency": "USD",
+                "Plant": "1000",
+                "SoldToParty": "0000010000"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a single billing document line item.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string",
+                "description": "Billing document number"
+              },
+              "BillingDocumentItem": {
+                "type": "string",
+                "description": "Line item number"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              }
+            },
+            "required": [
+              "BillingDocument",
+              "BillingDocumentItem"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentItem": "000010",
+            "BillingDocumentItemType": "TAN",
+            "Material": "MAT-10001",
+            "BillingQuantity": "10.000",
+            "BillingQuantityUnit": "EA",
+            "NetAmount": "5000.00",
+            "GrossAmount": "5500.00",
+            "TaxAmount": "500.00",
+            "TransactionCurrency": "USD",
+            "Plant": "1000"
+          }
+        },
+        "count_billingdocumentitem_for_sap_self": {
+          "description": "Get count of billing document items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData filter expression"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_billingdocumentitempartner_for_sap_self": {
+          "description": "Retrieve partners for billing document items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum number of results (max 100)"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "0090000001",
+                "BillingDocumentItem": "000010",
+                "PartnerFunction": "AG",
+                "Customer": "0000010000",
+                "ContactPerson": "",
+                "AddressID": "0001"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentitempartner_for_sap_self": {
+          "description": "Retrieve a single billing document item partner.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string"
+              },
+              "BillingDocumentItem": {
+                "type": "string"
+              },
+              "PartnerFunction": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "BillingDocument",
+              "BillingDocumentItem",
+              "PartnerFunction"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentItem": "000010",
+            "PartnerFunction": "AG",
+            "Customer": "0000010000",
+            "AddressID": "0001"
+          }
+        },
+        "count_billingdocumentitempartner_for_sap_self": {
+          "description": "Get count of billing document item partners.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": 1
+          }
+        },
+        "list_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve header-level partners for billing documents.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum number of results (max 100)"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "0090000001",
+                "PartnerFunction": "AG",
+                "Customer": "0000010000",
+                "ContactPerson": "",
+                "AddressID": "0001"
+              },
+              {
+                "BillingDocument": "0090000001",
+                "PartnerFunction": "RE",
+                "Customer": "0000010000",
+                "ContactPerson": "",
+                "AddressID": "0001"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a single billing document header partner.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string"
+              },
+              "PartnerFunction": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "BillingDocument",
+              "PartnerFunction"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "PartnerFunction": "AG",
+            "Customer": "0000010000",
+            "AddressID": "0001"
+          }
+        },
+        "count_billingdocumentpartner_for_sap_self": {
+          "description": "Get count of billing document header partners.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "get__billingdocument_in_billingdocumentitem_for_sap_self": {
+          "description": "Get the parent billing document from a billing document item navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string"
+              },
+              "BillingDocumentItem": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "BillingDocument",
+              "BillingDocumentItem"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentType": "F2",
+            "SoldToParty": "0000010000",
+            "TotalGrossAmount": "13750.00",
+            "PaymentTerms": "NT30"
+          }
+        },
+        "get__billingdocument_in_billingdocumentitempartner_for_sap_self": {
+          "description": "Get the parent billing document from an item partner navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string"
+              },
+              "BillingDocumentItem": {
+                "type": "string"
+              },
+              "PartnerFunction": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "BillingDocument",
+              "BillingDocumentItem",
+              "PartnerFunction"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentType": "F2",
+            "SoldToParty": "0000010000",
+            "TotalGrossAmount": "13750.00"
+          }
+        },
+        "get__item_in_billingdocumentitempartner_for_sap_self": {
+          "description": "Get the parent item from a billing document item partner navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string"
+              },
+              "BillingDocumentItem": {
+                "type": "string"
+              },
+              "PartnerFunction": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "BillingDocument",
+              "BillingDocumentItem",
+              "PartnerFunction"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentItem": "000010",
+            "NetAmount": "5000.00",
+            "GrossAmount": "5500.00"
+          }
+        },
+        "get__billingdocument_in_billingdocumentpartner_for_sap_self": {
+          "description": "Get the parent billing document from a header partner navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {
+                "type": "string"
+              },
+              "PartnerFunction": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "BillingDocument",
+              "PartnerFunction"
+            ]
+          },
+          "mock_response": {
+            "BillingDocument": "0090000001",
+            "BillingDocumentType": "F2",
+            "SoldToParty": "0000010000",
+            "TotalGrossAmount": "13750.00",
+            "PaymentTerms": "NT30"
+          }
+        }
+      }
+    },
+    "sap-s4-contractaccount-0001": {
+      "mcp_server_name": "sap.s4/CONTRACTACCOUNT_0001",
+      "description": "SAP S/4HANA Contract Account API — read-only MCP tools for retrieving customer contract accounts, payment conditions, and account balance.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Retrieve OData metadata/schema for the Contract Account service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "$version": "4.0",
+            "$EntityContainer": "com.sap.gateway.default.contractaccount_0001.v0001.Container"
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute a batch request for the Contract Account service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "array",
+                "description": "Batch requests"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_contractaccount_for_sap_self": {
+          "description": "Retrieve a list of contract accounts for a customer.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "orderby": {
+                "type": "string",
+                "description": "Sort order"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Maximum number of results (max 100)"
+              },
+              "skip": {
+                "type": "integer",
+                "description": "Records to skip"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Related entities to include"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "1000000001",
+                "ContractAccountCategory": "01",
+                "BusinessPartner": "0000010000",
+                "ContractAccountName": "Alpine Manufacturing - Main Account",
+                "PaymentCondition": "NT30",
+                "PaymentMethod": "T",
+                "PaymentTerms": "0030",
+                "AccountBalance": "13750.00",
+                "Currency": "USD",
+                "CollectiveInvoiceVariant": "",
+                "AccountBlockingReason": "",
+                "IsMarkedForDeletion": false,
+                "LastChangedByUser": "JSMITH",
+                "LastChangeDate": "/Date(1733356800000)/"
+              }
+            ]
+          }
+        },
+        "get_contractaccount_for_sap_self": {
+          "description": "Retrieve a single contract account by key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {
+                "type": "string",
+                "description": "Contract account number"
+              },
+              "select": {
+                "type": "string",
+                "description": "Fields to return"
+              },
+              "expand": {
+                "type": "string",
+                "description": "Related entities to include"
+              }
+            },
+            "required": [
+              "ContractAccount"
+            ]
+          },
+          "mock_response": {
+            "ContractAccount": "1000000001",
+            "ContractAccountCategory": "01",
+            "BusinessPartner": "0000010000",
+            "ContractAccountName": "Alpine Manufacturing - Main Account",
+            "PaymentCondition": "NT30",
+            "PaymentMethod": "T",
+            "PaymentTerms": "0030",
+            "AccountBalance": "13750.00",
+            "Currency": "USD",
+            "AccountBlockingReason": "",
+            "IsMarkedForDeletion": false,
+            "LastChangedByUser": "JSMITH",
+            "LastChangeDate": "/Date(1733356800000)/"
+          }
+        },
+        "count_contractaccount_for_sap_self": {
+          "description": "Get count of contract accounts.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": 1
+          }
+        },
+        "list_contractaccountpartner_for_sap_self": {
+          "description": "Retrieve partners associated with contract accounts.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              },
+              "top": {
+                "type": "integer"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "1000000001",
+                "BusinessPartner": "0000010000",
+                "PartnerFunction": "FLCU01",
+                "ContractAccountName": "Alpine Manufacturing"
+              }
+            ]
+          }
+        },
+        "get_contractaccountpartner_for_sap_self": {
+          "description": "Retrieve a single contract account partner.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {
+                "type": "string"
+              },
+              "BusinessPartner": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ContractAccount",
+              "BusinessPartner"
+            ]
+          },
+          "mock_response": {
+            "ContractAccount": "1000000001",
+            "BusinessPartner": "0000010000",
+            "PartnerFunction": "FLCU01",
+            "ContractAccountName": "Alpine Manufacturing"
+          }
+        },
+        "count_contractaccountpartner_for_sap_self": {
+          "description": "Get count of contract account partners.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": 1
+          }
+        },
+        "list_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Retrieve partners via contract account navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {
+                "type": "string"
+              },
+              "filter": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              },
+              "top": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "ContractAccount"
+            ]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "1000000001",
+                "BusinessPartner": "0000010000",
+                "PartnerFunction": "FLCU01",
+                "ContractAccountName": "Alpine Manufacturing"
+              }
+            ]
+          }
+        },
+        "get_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Retrieve a single partner via contract account navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {
+                "type": "string"
+              },
+              "BusinessPartner": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ContractAccount",
+              "BusinessPartner"
+            ]
+          },
+          "mock_response": {
+            "ContractAccount": "1000000001",
+            "BusinessPartner": "0000010000",
+            "PartnerFunction": "FLCU01",
+            "ContractAccountName": "Alpine Manufacturing"
+          }
+        },
+        "count_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Count partners via contract account navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {
+                "type": "string"
+              },
+              "filter": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ContractAccount"
+            ]
+          },
+          "mock_response": {
+            "value": 1
+          }
+        },
+        "get__contractaccount_in_contractaccountpartner_for_sap_self": {
+          "description": "Get the parent contract account from a partner navigation.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {
+                "type": "string"
+              },
+              "BusinessPartner": {
+                "type": "string"
+              },
+              "select": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ContractAccount",
+              "BusinessPartner"
+            ]
+          },
+          "mock_response": {
+            "ContractAccount": "1000000001",
+            "PaymentCondition": "NT30",
+            "PaymentMethod": "T",
+            "AccountBalance": "13750.00",
+            "Currency": "USD"
+          }
+        },
+        "function_retrieveaccountbalance_on_sap_self_contractaccounttype": {
+          "description": "Retrieve the current account balance for a contract account.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {
+                "type": "string",
+                "description": "Contract account number"
+              },
+              "BusinessPartner": {
+                "type": "string",
+                "description": "Business partner number"
+              }
+            },
+            "required": [
+              "ContractAccount"
+            ]
+          },
+          "mock_response": {
+            "ContractAccount": "1000000001",
+            "AccountBalance": "13750.00",
+            "Currency": "USD",
+            "OpenItemCount": 2,
+            "OldestOpenItemDate": "/Date(1731110400000)/"
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "billing-specialist-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 2,
+    "total_tools": 29,
+    "generated_from": [
+      "assets/sap-s4-ce-billingdocument-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-contractaccount-0001-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-12-15"
+  }
+}
